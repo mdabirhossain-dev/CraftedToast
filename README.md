@@ -623,10 +623,21 @@ The distribution uses a SwiftPM binary target. Xcode downloads and verifies the 
 | --- | --- |
 | Package fails to resolve | Confirm the release tag, Swift tools version, deployment floors and access to GitHub Releases. |
 | Checksum mismatch | Stop installation. Report the version and expected checksum. Never bypass validation. |
+| App builds but fails to load `@rpath/CraftedToast.framework` | Verify the framework is embedded in the app. In the app target’s **Runpath Search Paths**, keep `$(inherited)` and include `@executable_path/../Frameworks` for macOS or `@executable_path/Frameworks` for iOS, iPadOS and visionOS. |
 | Module missing or duplicated | Link the product to the app and remove any second source or binary copy of the module. |
 | Nothing appears | Keep the host mounted at full size and show on its center. Use a separate center for sheets and additional windows. |
 | No sound or vibration | Sensory feedback depends on device support, user settings and the configured event. Try a physical device. |
 | A preview looks static | `ToastPreview` is for layout. Run the example inside a container to exercise timing, animation and gestures. |
+
+### Standalone macOS executables
+
+With Swift 6.4.2, a command-line executable can build successfully while missing a runtime search path for the framework beside it. For a SwiftPM executable named `Consumer`, run this command from the package directory.
+
+```sh
+swift run -c release -Xlinker -rpath -Xlinker @executable_path Consumer
+```
+
+For SwiftUI app targets, follow the Xcode installation steps above.
 
 ## License
 
