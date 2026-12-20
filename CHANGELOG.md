@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Toasts now move only toward their configured exit edge. A qualifying reverse swipe still resets the timer to half the original duration without moving the toast.
+
 ## 1.0.0
 
 The first public release of CraftedToast ships as a binary Swift package for iOS and iPadOS 18.6+, macOS 15.6+ and visionOS 26.5+.

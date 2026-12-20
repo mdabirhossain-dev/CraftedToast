@@ -22,7 +22,7 @@ https://github.com/mdabirhossain-dev/CraftedToast.git
 
 In a Swift package manifest, add `.package(url: "https://github.com/mdabirhossain-dev/CraftedToast.git", from: "1.0.0")` to dependencies and `.product(name: "CraftedToast", package: "CraftedToast")` to your target. SwiftPM downloads the compiled framework and validates its checksum.
 
-[Release notes](CHANGELOG.md) · [Download 1.0.0](https://github.com/mdabirhossain-dev/CraftedToast/releases/tag/1.0.0) · [License](https://github.com/mdabirhossain-dev/CraftedToast/blob/main/LICENSE)
+[Release notes](CHANGELOG.md) · [Download 1.0.1](https://github.com/mdabirhossain-dev/CraftedToast/releases/tag/1.0.1) · [License](https://github.com/mdabirhossain-dev/CraftedToast/blob/main/LICENSE)
 
 ## First toast
 
@@ -551,8 +551,9 @@ toastCenter.show(ToastItem(type: .custom(download), title: "Ready", style: .rich
 The default is a 300 ms slide and fade on both entry and exit. Each edge can independently be top, bottom, leading or trailing. Placement is separate. Presets also include slide, fade, scale, scale with fade, spring, snappy, bouncy, smooth, none and a custom animation closure. Use a finite animation for custom timing.
 
 - Timed requests start after entrance. The default is four seconds. Finite durations are clamped to 0.1 through 86,400 seconds. Nonfinite values use four seconds. Pass `duration: nil` to persist.
-- Hold or drag a card to pause. Release past 64 points toward the exit to dismiss. A reverse swipe returns the card and gives it half its original duration each time. An eight-second request gets four seconds after every reverse swipe. Persistent items stay persistent.
-- Short, cancelled and cross-axis gestures resume the remaining time after returning. Configure `ToastGesture` to change the threshold, lock the movement axis, enable velocity detection or turn off dragging. A qualifying fling still requires a quarter of the threshold.
+- Hold a card to pause its timer. Drag toward its configured **exit** edge to move it, then release at 64 points or more to dismiss. For example, a toast with `exit: .top` moves only upward. Leading and trailing follow the reading direction.
+- Sideways and opposite drags leave the card in place. A mostly exit-directed diagonal moves only along the exit axis. A qualifying reverse swipe keeps the card stationary and resets its timer to half the original duration every time. An eight-second toast gets four seconds, even after repeated reverse swipes. Persistent toasts stay persistent. Short, sideways and cancelled drags resume the remaining time.
+- Use `ToastGesture` to change the threshold, enable velocity detection or disable dragging. A qualifying fling requires at least a quarter of the threshold. The legacy `lockToExitAxis` setting no longer permits free movement.
 - Automatic close controls appear on persistent and detailed cards. Use `.always` or `.hidden` and choose a leading or trailing slot aligned at the top, middle or bottom. For persistent cards with hidden controls, provide another visible way to dismiss.
 
 ## Queue and windows

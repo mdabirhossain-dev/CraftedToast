@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.iOS("18.6"), .macOS("15.6"), .visionOS("26.5")],
     products: [.library(name: "CraftedToast", targets: ["CraftedToast"])],
     targets: [
-        .binaryTarget(name: "CraftedToast", url: "https://github.com/mdabirhossain-dev/CraftedToast/releases/download/1.0.0/CraftedToast.xcframework.zip",
-                      checksum: "e7c8fcc70098911c62420f703f576b98177b5124bb38805b8073ffe0f19b5551")
+        .binaryTarget(name: "CraftedToast", url: "https://github.com/mdabirhossain-dev/CraftedToast/releases/download/1.0.1/CraftedToast.xcframework.zip",
+                      checksum: "1c1892ab7391c67c509954bbe36806434b0500c6daeeea7e1f079a838c26b3ff")
     ]
 )
